@@ -33,8 +33,10 @@ tests:
       imports:
         - numba_stats
       pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - ${{ python_check_max }}.*
 
-      python_version: ${{ python_min }}.*
 about:
   summary: Fast numba-accelerated versions of common statistical functions
   license: MIT
