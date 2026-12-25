@@ -1,16 +1,15 @@
 schema_version: 1
 
 context:
-  name: numba-stats
-  version: "1.14.0"
+  version: "1.15.0"
 
 package:
-  name: ${{ name|lower }}
+  name: numba-stats
   version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name | replace('-', '_') }}-${{ version }}.tar.gz
-  sha256: 70a6ccebfca1c9b6173db5700e2c5532fe4132f29f6e6e7ffe26296340cd57c6
+  url: https://files.pythonhosted.org/packages/source/n/numba-stats/numba_stats-${{ version }}.tar.gz
+  sha256: 3e431402cae3f21b681235460895f8f313a9df46e2b7310577444e79cb57f2da
 
 build:
   number: 0
@@ -21,21 +20,23 @@ requirements:
   host:
     - pip
     - python ${{ python_min }}.*
-    - poetry
+    - setuptools
+    - setuptools-scm
   run:
-    - numba >=0.50
+    - numba >=0.53
     - python >=${{ python_min }}
-    - scipy >=1.5.0
-    - numpy
-    - importlib-metadata
+    - numpy >=1.20
+    - scipy >=1.5
 
 tests:
   - python:
       imports:
         - numba_stats
       pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - ${{ python_check_max }}.*
 
-      python_version: ${{ python_min }}.*
 about:
   summary: Fast numba-accelerated versions of common statistical functions
   license: MIT
