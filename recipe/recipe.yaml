@@ -20,13 +20,13 @@ requirements:
   host:
     - pip
     - python ${{ python_min }}.*
-    - poetry
+    - setuptools
+    - setuptools-scm
   run:
-    - numba >=0.50
+    - numba >=0.53
     - python >=${{ python_min }}
-    - scipy >=1.5.0
-    - numpy
-    - importlib-metadata
+    - numpy >=1.20
+    - scipy >=1.5
 
 tests:
   - python:
