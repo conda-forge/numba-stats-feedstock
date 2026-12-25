@@ -1,15 +1,14 @@
 schema_version: 1
 
 context:
-  name: numba-stats
   version: "1.15.0"
 
 package:
-  name: ${{ name|lower }}
+  name: numba-stats
   version: ${{ version }}
 
 source:
-  url: https://files.pythonhosted.org/packages/source/${{ name[0] }}/${{ name }}/${{ name | replace('-', '_') }}-${{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/n/numba-stats/numba_stats-${{ version }}.tar.gz
   sha256: 3e431402cae3f21b681235460895f8f313a9df46e2b7310577444e79cb57f2da
 
 build:
